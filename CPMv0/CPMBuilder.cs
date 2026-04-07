@@ -90,6 +90,7 @@ public class CPMBuilder
             }
 
             info.EarliestFinish = info.EarliestStart + activity.Duration;
+        
         }
     }
 

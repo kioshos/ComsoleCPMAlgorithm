@@ -37,6 +37,12 @@ internal class Program
         List<TaskActivity> criticalPath = cpm.GetCriticalPath();
         
         Console.WriteLine("Critical path: " + string.Join(", ", criticalPath.Select(node => node.Id)));
+
+        FuzzyDuration duration = new FuzzyDuration(8);
+        FuzzyDuration duration2 = new FuzzyDuration(5);
+        Console.WriteLine("Duration: " + duration);
+        Console.WriteLine("Duration2: " + duration2);
+        Console.WriteLine(duration + duration2);
     }
 
     private static List<TaskActivity> MapActivitiesDto(List<ActivityDTO> input)
