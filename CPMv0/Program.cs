@@ -1,4 +1,5 @@
 ﻿using CPMv0;
+using CPMv0.Repository;
 
 internal class Program 
 {
@@ -43,6 +44,22 @@ internal class Program
         Console.WriteLine("Duration: " + duration);
         Console.WriteLine("Duration2: " + duration2);
         Console.WriteLine(duration + duration2);
+        
+        Repository<Resource> repository = new Repository<Resource>();
+
+        repository.Add(new Resource(){Name = "Resource 1"});
+        repository.Add(new Resource(){Name = "Resource 2"});
+        repository.Add(new Resource(){Name = "Resource 3"});
+        repository.Add(new Resource(){Name = "Resource 4"});
+        repository.Add(new Resource(){Name = "Resource 5"});
+        repository.Add(new Resource(){Name = "Resource 6"});
+        repository.Add(new Resource(){Name = "Resource 7"});
+
+        List<Resource> resources = repository.GetAll();
+        
+        Console.WriteLine("Resources: " + string.Join(", ", resources.Select(resource => resource.Name)));
+
+
     }
 
     private static List<TaskActivity> MapActivitiesDto(List<ActivityDTO> input)

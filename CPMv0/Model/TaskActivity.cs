@@ -6,7 +6,8 @@ public class TaskActivity
     public int Id { get; private set; }
     public int Duration { get; set; }
     public IEnumerable<TaskActivity> Predecessors { get; set; } 
-
+    
+    public List<Resource> Resources { get; set; }
 
     public TaskActivity(IEnumerable<TaskActivity> predecessors)
     {
@@ -18,5 +19,6 @@ public class TaskActivity
     {
         Id = _nextId++;
         Predecessors = new List<TaskActivity>();
+        Resources = new List<Resource>();
     }
 }
