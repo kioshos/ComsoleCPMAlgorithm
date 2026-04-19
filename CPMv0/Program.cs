@@ -18,7 +18,9 @@ internal class Program
         List<TaskActivity> activities = MapActivitiesDto(activityDto);
 
         var dictionary = GraphBuilder.BuildAdjacencyList(activities);
-
+        
+        Project project = AssembleProject(projectDto,resourceDto,activityDto);
+        
         foreach (var pair in dictionary)
         {
             Console.WriteLine($"Activity {pair.Key.Id}");
@@ -93,10 +95,10 @@ internal class Program
     }
 
     public static Project AssembleProject(ProjectDto projectDto, 
-        List<ResourceDto> resourceDto, List<TaskActivity> activities)
+        List<ResourceDto> resourceDto, List<ActivityDto> activitiesDto)
     {
         Project project = new Project(projectDto.Name, projectDto.Description);
-        List<Resource> resources = new List<Resource>();
+        Dictionary<int,Resource> resources = new Dictionary<int,Resource>{};
 
         for (int i = 0; i < resourceDto.Count; i++)
         { 
@@ -108,13 +110,32 @@ internal class Program
             };
             
            project.AddResource(tmp);
-        }
-
-        for (int i = 0; i < activities.Count; i++)
-        {
-            project.AddTask(activities[i]);
+           resources[tmp.Id] = tmp;
+          
         }
         
+        var activityMap = new Dictionary<string, TaskActivity>();
+
+        foreach (var activityDto in activitiesDto)
+        {
+            var task = new TaskActivity()
+            {
+                Duration = activityDto.Duration,
+            };
+            
+            activityMap[activityDto.Name] = task;
+            
+            project.AddTask(task);
+        }
+
+        foreach (var activityDto in activitiesDto)
+        {
+            var task = activityMap[activityDto.Name];
+            task.Predecessors = activityDto.Predecessors.Select(p => activityMap[p]).ToList();
+            
+            task.Resources = activityDto.ResourceIds.Select(id => resources[id]).ToList();
+        }
+
         return project;
     }
 }
