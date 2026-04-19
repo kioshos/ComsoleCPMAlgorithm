@@ -1,23 +1,32 @@
 ﻿using CPMv0;
+using CPMv0.Interfaces;
 using CPMv0.Repository;
 
 internal class Program 
 {
     public static void Main(string[] args)
     {
-        IActivityReader reader = new JsonActivityReader();
+        IActivityReader activityReader = new JsonActivityReader();
+        IResourceReader resourceReader = new JsonResourceReader();
+        IProjectReader projectReader = new JsonProjectReader();
         
-        List<ActivityDTO> activityDtos = reader.Read("graph.json");
-        List<TaskActivity> activities = MapActivitiesDto(activityDtos);
+        ProjectDto projectDto = projectReader.Read("project.json");
+        List<ResourceDto> resourceDto = resourceReader.Read("resources.json");
+        List<ActivityDto> activityDto = activityReader.Read("activity.json");
+        
+        
+        List<TaskActivity> activities = MapActivitiesDto(activityDto);
 
         var dictionary = GraphBuilder.BuildAdjacencyList(activities);
 
         foreach (var pair in dictionary)
         {
             Console.WriteLine($"Activity {pair.Key.Id}");
-            Console.WriteLine("Predecessors: " +  string.Join(", ", pair.Value.Predecessors
+            Console.WriteLine("Predecessors: " +  string.Join(", ", 
+                pair.Value.Predecessors
                 .Select(predecessor => predecessor.Id)));
-            Console.WriteLine("Successors: " +  string.Join(", ", pair.Value.Successors
+            Console.WriteLine("Successors: " +  string.Join(", ", 
+                pair.Value.Successors
                 .Select(successors => successors.Id)));
         }
 
@@ -37,7 +46,8 @@ internal class Program
 
         List<TaskActivity> criticalPath = cpm.GetCriticalPath();
         
-        Console.WriteLine("Critical path: " + string.Join(", ", criticalPath.Select(node => node.Id)));
+        Console.WriteLine("Critical path: " + string.Join(", ", 
+            criticalPath.Select(node => node.Id)));
 
         FuzzyDuration duration = new FuzzyDuration(8);
         FuzzyDuration duration2 = new FuzzyDuration(5);
@@ -57,12 +67,13 @@ internal class Program
 
         List<Resource> resources = repository.GetAll();
         
-        Console.WriteLine("Resources: " + string.Join(", ", resources.Select(resource => resource.Name)));
+        Console.WriteLine("Resources: " + string.Join(", ", 
+            resources.Select(resource => resource.Name)));
 
 
     }
 
-    private static List<TaskActivity> MapActivitiesDto(List<ActivityDTO> input)
+    private static List<TaskActivity> MapActivitiesDto(List<ActivityDto> input)
     {
         var activityDict = input.ToDictionary(
             dto => dto.Name,
@@ -79,5 +90,31 @@ internal class Program
         List<TaskActivity> activities = activityDict.Values.ToList();
 
         return activities;
+    }
+
+    public static Project AssembleProject(ProjectDto projectDto, 
+        List<ResourceDto> resourceDto, List<TaskActivity> activities)
+    {
+        Project project = new Project(projectDto.Name, projectDto.Description);
+        List<Resource> resources = new List<Resource>();
+
+        for (int i = 0; i < resourceDto.Count; i++)
+        { 
+            Resource tmp = new Resource()
+            {
+                Name = resourceDto[i].Name, 
+                Description = resourceDto[i].Description,
+                Amount =  resourceDto[i].Amount
+            };
+            
+           project.AddResource(tmp);
+        }
+
+        for (int i = 0; i < activities.Count; i++)
+        {
+            project.AddTask(activities[i]);
+        }
+        
+        return project;
     }
 }

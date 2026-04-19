@@ -21,4 +21,9 @@ public class TaskActivity
         Predecessors = new List<TaskActivity>();
         Resources = new List<Resource>();
     }
+
+    public void AssignResource(Resource resource)
+    {
+        Resources.Add(resource);
+    }
 }
