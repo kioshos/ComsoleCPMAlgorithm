@@ -51,12 +51,14 @@ internal class Program
         Console.WriteLine("Critical path: " + string.Join(", ", 
             criticalPath.Select(node => node.Id)));
 
-        FuzzyDuration duration = new FuzzyDuration(8);
-        FuzzyDuration duration2 = new FuzzyDuration(5);
+        FuzzyDuration duration = new FuzzyDuration(8); // !
+        FuzzyDuration duration2 = new FuzzyDuration(5); // !
+        
         Console.WriteLine("Duration: " + duration);
         Console.WriteLine("Duration2: " + duration2);
         Console.WriteLine(duration + duration2);
         
+        Console.WriteLine("Final Task Duration: " + duration.Defuzzification(1));
         Repository<Resource> repository = new Repository<Resource>();
 
         repository.Add(new Resource(){Name = "Resource 1"});
