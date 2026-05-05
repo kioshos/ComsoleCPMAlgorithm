@@ -4,7 +4,11 @@ public class TaskActivity
 {
     private static int _nextId = 0;
     public int Id { get; private set; }
-    public int Duration { get; set; }
+    public FuzzyDuration Duration { get; set; }
+    
+    public double FinalDuration { get; set; }
+
+    public double RiskLevel { get; set; } = 0.5; // lambda
     public IEnumerable<TaskActivity> Predecessors { get; set; } 
     
     public List<Resource> Resources { get; set; }

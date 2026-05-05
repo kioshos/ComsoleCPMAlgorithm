@@ -6,5 +6,6 @@ public sealed class ActivityDto
     public string[] Predecessors { get; init; }
     public int Duration { get; init; }
     
+    public double RiskLevel { get; set; } = 0.5; // lambda
     public int[] ResourceIds { get; init; }
 }

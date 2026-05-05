@@ -89,7 +89,7 @@ public class CPMBuilder
                 info.EarliestStart = info.Predecessors.Max(p => _graph[p].EarliestFinish);
             }
 
-            info.EarliestFinish = info.EarliestStart + activity.Duration;
+            info.EarliestFinish = info.EarliestStart + activity.Duration.Defuzzification();
         
         }
     }
@@ -99,7 +99,7 @@ public class CPMBuilder
         if (!_graph.Any())
             return;
 
-        int maxProjectDuration = _graph.Values.Max(info => info.EarliestFinish);
+        double maxProjectDuration = _graph.Values.Max(info => info.EarliestFinish);
 
         foreach (var activity in reverseActivities)
         {
@@ -114,7 +114,7 @@ public class CPMBuilder
                 info.LatestFinish = info.Successors.Min(s => _graph[s].LatestStart);
             }
 
-            info.LatestStart = info.LatestFinish - activity.Duration;
+            info.LatestStart = info.LatestFinish -  activity.Duration.Defuzzification();
         }
     }
 }

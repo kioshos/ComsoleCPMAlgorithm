@@ -2,12 +2,12 @@ namespace CPMv0;
 
 public class PathInfo
 {
-    public int EarliestStart { get; set; }
-    public int EarliestFinish { get; set; }
-    public int LatestStart { get; set; }
-    public int LatestFinish { get; set; }
+    public double EarliestStart { get; set; }
+    public double EarliestFinish { get; set; }
+    public double LatestStart { get; set; }
+    public double LatestFinish { get; set; }
 
-    public int Slack
+    public double Slack
     {
         get
         {

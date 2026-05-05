@@ -51,15 +51,15 @@ internal class Program
         Console.WriteLine("Critical path: " + string.Join(", ", 
             criticalPath.Select(node => node.Id)));
 
-        FuzzyDuration duration = new FuzzyDuration(8); // !
-        FuzzyDuration duration2 = new FuzzyDuration(5); // !
+        FuzzyDuration duration = new FuzzyDuration(8,0); // !
+        FuzzyDuration duration2 = new FuzzyDuration(5, 0.1); // !
         
         Console.WriteLine("Duration: " + duration);
         Console.WriteLine("Duration2: " + duration2);
         Console.WriteLine(duration + duration2);
         
-        Console.WriteLine("Final Task Duration: " + duration.Defuzzification(1));
-        Repository<Resource> repository = new Repository<Resource>();
+        Console.WriteLine("Final Task Duration: " + duration.Defuzzification());
+        /*Repository<Resource> repository = new Repository<Resource>();
 
         repository.Add(new Resource(){Name = "Resource 1"});
         repository.Add(new Resource(){Name = "Resource 2"});
@@ -67,12 +67,12 @@ internal class Program
         repository.Add(new Resource(){Name = "Resource 4"});
         repository.Add(new Resource(){Name = "Resource 5"});
         repository.Add(new Resource(){Name = "Resource 6"});
-        repository.Add(new Resource(){Name = "Resource 7"});
+        repository.Add(new Resource(){Name = "Resource 7"});*/
 
-        List<Resource> resources = repository.GetAll();
+        //List<Resource> resources = repository.GetAll();
         
-        Console.WriteLine("Resources: " + string.Join(", ", 
-            resources.Select(resource => resource.Name)));
+      //  Console.WriteLine("Resources: " + string.Join(", ", 
+            //resources.Select(resource => resource.Name)));
 
 
     }
@@ -87,7 +87,7 @@ internal class Program
         foreach (var dto in input)
         {
             var activity = activityDict[dto.Name];
-            activity.Duration = dto.Duration;
+            activity.Duration = new FuzzyDuration(dto.Duration, dto.RiskLevel);
             activity.Predecessors = dto.Predecessors.Select(p => activityDict[p]).ToList();
         }
 
@@ -122,7 +122,7 @@ internal class Program
         {
             var task = new TaskActivity()
             {
-                Duration = activityDto.Duration,
+                Duration = new FuzzyDuration(activityDto.Duration, 0.5),
             };
             
             activityMap[activityDto.Name] = task;
@@ -133,9 +133,10 @@ internal class Program
         foreach (var activityDto in activitiesDto)
         {
             var task = activityMap[activityDto.Name];
-            task.Predecessors = activityDto.Predecessors.Select(p => activityMap[p]).ToList();
             
-            task.Resources = activityDto.ResourceIds.Select(id => resources[id]).ToList();
+            task.Predecessors = activityDto.Predecessors.Select(p => activityMap[p]).ToList();
+
+            task.Resources = (activityDto.ResourceIds ?? Array.Empty<int>()).Select(id => resources[id]).ToList();
         }
 
         return project;
