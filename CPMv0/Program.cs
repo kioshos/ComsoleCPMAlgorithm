@@ -52,7 +52,7 @@ internal class Program
             criticalPath.Select(node => node.Id)));
 
         FuzzyDuration duration = new FuzzyDuration(8,0); // !
-        FuzzyDuration duration2 = new FuzzyDuration(5, 0.1); // !
+        FuzzyDuration duration2 = new FuzzyDuration(5, 0.9); // !
         
         Console.WriteLine("Duration: " + duration);
         Console.WriteLine("Duration2: " + duration2);
