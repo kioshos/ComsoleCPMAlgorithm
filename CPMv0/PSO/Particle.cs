@@ -12,6 +12,7 @@ public class Particle
         PersonalBestPosition = new double[taskCount];
         PersonalVelocities = new double[taskCount];
         PersonalPosition = new double[taskCount];
+        Array.Copy(PersonalPosition, PersonalBestPosition, taskCount);
         InitializeParticleValues(taskCount);
     }
 
