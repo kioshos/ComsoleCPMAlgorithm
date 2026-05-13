@@ -1,5 +1,6 @@
 ﻿using CPMv0;
 using CPMv0.Interfaces;
+using CPMv0.PSO;
 using CPMv0.Repository;
 
 internal class Program 
@@ -73,7 +74,9 @@ internal class Program
         
       //  Console.WriteLine("Resources: " + string.Join(", ", 
             //resources.Select(resource => resource.Name)));
-
+            Particle p1 = new Particle(5);
+            
+            Console.WriteLine("Particle: " + p1);
 
     }
 
