@@ -74,7 +74,7 @@ internal class Program
         
       //  Console.WriteLine("Resources: " + string.Join(", ", 
             //resources.Select(resource => resource.Name)));
-            Particle p1 = new Particle(5);
+            Particle p1 = new Particle(8);
             
             Console.WriteLine("Particle: " + p1);
 
