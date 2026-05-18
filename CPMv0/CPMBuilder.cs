@@ -36,6 +36,10 @@ public class CPMBuilder
         return result;
     }
 
+    public List<TaskActivity> GetTopologicalOrder()
+    {
+        return TopologicalSort();
+    }
     private List<TaskActivity> TopologicalSort()
     {
         var inDegree = new Dictionary<TaskActivity, int>();

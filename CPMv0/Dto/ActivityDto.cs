@@ -7,5 +7,5 @@ public sealed class ActivityDto
     public int Duration { get; init; }
     
     public double RiskLevel { get; set; } = 0.5; // lambda
-    public int[] ResourceIds { get; init; }
+    public ResourceRequirementDto[] ResourceRequirements { get; init; }
 }

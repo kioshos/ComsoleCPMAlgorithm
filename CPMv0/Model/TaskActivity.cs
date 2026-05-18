@@ -11,7 +11,7 @@ public class TaskActivity
     public double RiskLevel { get; set; } = 0.5; // lambda
     public IEnumerable<TaskActivity> Predecessors { get; set; } 
     
-    public List<Resource> Resources { get; set; }
+    public List<ResourceRequirement> ResourceRequirements { get; set; }
 
     public TaskActivity(IEnumerable<TaskActivity> predecessors)
     {
@@ -23,11 +23,15 @@ public class TaskActivity
     {
         Id = _nextId++;
         Predecessors = new List<TaskActivity>();
-        Resources = new List<Resource>();
+        ResourceRequirements = new List<ResourceRequirement>();
     }
 
-    public void AssignResource(Resource resource)
+    public void AssignResource(Resource resource, double amount)
     {
-        Resources.Add(resource);
+        ResourceRequirements.Add(new ResourceRequirement()
+        {
+            Resource = resource,
+            Amount = amount
+        });
     }
 }
