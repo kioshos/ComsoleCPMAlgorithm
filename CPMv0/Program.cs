@@ -74,10 +74,16 @@ internal class Program
         
         Console.WriteLine("Final Task Duration: " + duration.Defuzzification());
         
-            Particle p1 = new Particle(8);
-            
-            Console.WriteLine("Particle: " + p1);
-
+        Console.WriteLine("\n--- ЗАПУСК PSO ОПТИМІЗАЦІЇ ---");
+        SwarmHandler swarmHandler = new SwarmHandler();
+        
+        // Запускаємо наш рій на 50 ітерацій (щоб не чекати довго)
+        Particle bestSchedule = swarmHandler.RunOptimization(project.Tasks.ToList(), dictionary, project.Resources.ToList(), 50);
+        
+        Console.WriteLine("Найкращий знайдений час виконання проєкту: " + bestSchedule.BestFitness);
+        Console.WriteLine("Пріоритети завдань (PSO Position): " + string.Join(", ", bestSchedule.Position.Select(p => p.ToString("F2"))));
+        
+        
     }
     public static Project AssembleProject(
         ProjectDto projectDto,
@@ -107,7 +113,7 @@ internal class Program
         {
             var task = new TaskActivity
             {
-                Duration = new FuzzyDuration(dto.Duration, 0.5),
+                Duration = new FuzzyDuration(dto.Duration, dto.RiskLevel),
                 ResourceRequirements = new List<ResourceRequirement>()
             };
 

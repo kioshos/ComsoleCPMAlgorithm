@@ -2,30 +2,23 @@ namespace CPMv0.PSO;
 
 public class Particle
 {
-    public double[] PersonalPosition { get; private set; }
-    public double[] PersonalBestPosition { get; private set; }
-    public double[] PersonalVelocities { get; private set; }
-    public double PersonalBestDuration { get; set; } = double.MaxValue;
-
-    public Particle(int taskCount)
+    public double[] Position { get; set; } 
+    public double[] Velocity { get; set; } 
+    
+    public double[] BestPosition { get; set; } 
+    public double BestFitness { get; set; } // Makespan for Pbest
+    public double CurrentFitness { get; set; } 
+    
+    public Particle(int numberOfTasks)
     {
-        PersonalBestPosition = new double[taskCount];
-        PersonalVelocities = new double[taskCount];
-        PersonalPosition = new double[taskCount];
-        Array.Copy(PersonalPosition, PersonalBestPosition, taskCount);
-        InitializeParticleValues(taskCount);
+        Position = new double[numberOfTasks];
+        Velocity = new double[numberOfTasks];
+        BestPosition = new double[numberOfTasks];
+        BestFitness = double.MaxValue; 
     }
 
-    private void InitializeParticleValues(int taskCount)
-    {
-        for (int i = 0; i < taskCount; i++)
-        {
-            PersonalPosition[i] = Random.Shared.NextDouble();
-            PersonalVelocities[i] = (Random.Shared.NextDouble() * 2.0) - 1.0;
-        }
-    }
     public override string ToString()
     {
-        return string.Join(", ", PersonalPosition) + "\n" + string.Join(", ", PersonalVelocities);
+        return string.Join(", ", Position);
     }
 }
